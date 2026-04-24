@@ -1,0 +1,66 @@
+# DBPs Deep Learning Platform - Docker Compose
+# Multi-container deployment for macOS and Windows
+#
+# Usage:
+#   docker-compose up           # Start both services (detached)
+#   docker-compose up --build  # Rebuild and start
+#   docker-compose down         # Stop all services
+#   docker-compose logs -f     # View logs
+
+services:
+  # ============================================
+  # Backend API Server (CPU)
+  # ============================================
+  backend:
+    build:
+      context: ./data-analysis-on-DBPs
+      dockerfile: Dockerfile.cpu
+    container_name: dbps-backend
+    restart: unless-stopped
+    ports:
+      - "5555:5555"
+    volumes:
+      # Mount data directory for datasets
+      - ./data-analysis-on-DBPs/data:/app/data:ro
+      # Persist trained models
+      - dbps-outputs:/app/outputs
+      # Persist uploaded files
+      - dbps-uploads:/app/uploads
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CUDA_VISIBLE_DEVICES=
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5555/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - dbps-network
+
+  # ============================================
+  # Frontend Web Application (nginx)
+  # ============================================
+  frontend:
+    build:
+      context: ./timeseries-frontend
+      dockerfile: Dockerfile
+    container_name: dbps-frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - dbps-network
+
+# Named volumes for persistent data
+volumes:
+  dbps-outputs:
+  dbps-uploads:
+
+# Docker network for inter-container communication
+networks:
+  dbps-network:
+    driver: bridge

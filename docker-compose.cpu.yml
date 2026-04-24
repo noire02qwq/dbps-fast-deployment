@@ -1,0 +1,18 @@
+# DBPs CPU-only Docker Compose Override
+# Use this file to run the platform on systems without NVIDIA GPU
+#
+# Usage:
+#   docker-compose -f docker-compose.yml -f docker-compose.cpu.yml up
+
+services:
+  backend:
+    build:
+      context: ./data-analysis-on-DBPs
+      dockerfile: Dockerfile.cpu
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_ENV=production
+      - CUDA_VISIBLE_DEVICES=""
+    deploy:
+      resources:
+        reservations: {}

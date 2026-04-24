@@ -1,0 +1,40 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*.egg-info/
+
+# Node
+node_modules/
+
+# Build outputs
+out/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker (don't include Dockerfiles at root level)
+# These are already in subdirectories
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+
+# Data files (should be mounted in production)
+*.csv
+*.xlsx
+*.xls
+
+# Model outputs
+outputs/
+
+# Documentation
+*.md
+!README.md

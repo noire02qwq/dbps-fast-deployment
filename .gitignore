@@ -1,0 +1,60 @@
+# ===========================================
+# DBPs Fast Deployment Repository
+# NOTE: This repository only contains deployment
+# configuration. Core projects must be cloned
+# separately.
+# ===========================================
+
+# Core project directories (cloned separately)
+# These directories contain large codebases
+# and should be added via git clone
+data-analysis-on-DBPs/
+timeseries-frontend/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.egg
+
+# Node
+node_modules/
+dist/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+logs/
+
+# Data
+*.csv
+*.xlsx
+*.xls
+
+# Model outputs
+outputs/
+uploads/
+
+# Docker volumes
+dbps-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentation builds
+site/
+
+# Claude memory (local only)
+.claude/memory/
+
+# Temporary files
+*.tmp
+*.bak
